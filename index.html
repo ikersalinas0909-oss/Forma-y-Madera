@@ -61,7 +61,7 @@ footer{background:var(--dark);color:#8f8372;text-align:center;padding:22px;font-
 #colores{padding-top:0}.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.sw{padding:0;border:0;background:var(--card);cursor:zoom-in;text-align:left;font:inherit;color:var(--ink)}.sw img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .2s}.sw{overflow:hidden}.sw:hover img{transform:scale(1.05)}.sw:focus-visible{outline:2px solid var(--wood);outline-offset:2px}.sw span{display:block;padding:9px 11px;font-size:15px;line-height:1.3}.sw small{display:block;color:var(--mut);font-size:13px}
 .lb{position:fixed;inset:0;z-index:30;background:rgba(12,10,8,.9);display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}.lb[hidden]{display:none}.lb figure{margin:0;text-align:center;max-width:min(92vw,880px)}.lb img{max-width:100%;max-height:74vh;display:block;margin:0 auto;border:1px solid #4a4238}.lb figcaption{color:#f3e9da;font:600 28px 'Cormorant Garamond',serif;margin-top:14px}.lb figcaption small{display:block;font:400 15px Jost,sans-serif;color:#b5a898}.lb button{background:none;border:0;color:#f3e9da;cursor:pointer;font-size:44px;line-height:1;padding:8px 14px}.lb button:focus-visible{outline:2px solid var(--wood)}.lbx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px}.lbn{position:absolute;top:50%;transform:translateY(-50%)}.lbn.l{left:6px}.lbn.r{right:6px}
 </style>
-<style>artifact-sync,artifact-local{display:contents}</style></head>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
 <body>
 <nav><div class="wrap"><b>Forma y Madera</b><div><a href="#muebles">Muebles</a><a href="#colores">Colores</a><a href="#nosotros">Quiénes somos</a><a href="#porque">Por qué elegirnos</a><a href="#instagram">Instagram</a><a href="#admin">Administración</a></div></div></nav>
 
@@ -150,11 +150,12 @@ footer{background:var(--dark);color:#8f8372;text-align:center;padding:22px;font-
 </div></section>
 <section id="admin"><div class="wrap"><h2>Administración</h2><div class="adm" id="adm"></div></div></section>
 <footer>© 2026 Forma y Madera Muebles</footer>
-<script type="application/json" id="data">{"pw":"3bceddc59203c1ed959b43b2cfb24d009fcbf07c499ba28511dfd675b31b1f83","sections":[{"id":"s1","name":"Cocinas","photos":[]},{"id":"s2","name":"Closets","photos":[]},{"id":"s3","name":"Buros","photos":[]},{"id":"s1796930072066","name":"iker","photos":[]}]}</script>
+<script type="application/json" id="data">{"pw":"3bceddc59203c1ed959b43b2cfb24d009fcbf07c499ba28511dfd675b31b1f83","sections":[{"id":"s1","name":"Cocinas","photos":[]},{"id":"s2","name":"Closets","photos":[]},{"id":"s3","name":"Buros","photos":[]},{"id":"s1796930508323","name":"iker","photos":[]}],"v":1796930508324}</script>
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent),adm=document.getElementById('adm'),ok=false,dirty=false,msg='',armed='';
 try{ok=sessionStorage.getItem('fym')==='1';msg=sessionStorage.getItem('fymflash')||'';sessionStorage.removeItem('fymflash');}catch(e){}
+try{var dr=JSON.parse(localStorage.getItem('fymdraft')||'null');if(dr&&dr.v&&dr.v>(D.v||0)){D=dr;dirty=true;setTimeout(save,600);}else if(dr){localStorage.removeItem('fymdraft');}}catch(e){}
 function h(t,a,x){var e=document.createElement(t),k;a=a||{};for(k in a){if(k==='c')e.className=a[k];else if(k==='t')e.textContent=a[k];else e[k]=a[k];}(x||[]).forEach(function(n){e.appendChild(n);});return e;}
 async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fym:'+s));return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
 function sec(n){return D.sections.filter(function(s){return s.name===n;})[0];}
@@ -163,7 +164,7 @@ window.GAL=function(n,vis){var g=document.getElementById('gal'),s=sec(n);g.inner
 s.photos.forEach(function(p){g.appendChild(h('figure',{},[h('img',{src:p.src,alt:s.name+' de Forma y Madera',loading:'lazy'})]));});
 if(!s.photos.length&&!vis)g.appendChild(h('p',{c:'note',t:'Pronto subiremos fotos de esta sección.'}));};
 function comp(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78));};i.onerror=rej;i.src=r.result;};r.onerror=rej;r.readAsDataURL(f);});}
-var tm;function chg(m){dirty=true;msg=(m||'')+' Guardando automáticamente…';render();window.RERENDER&&window.RERENDER();clearTimeout(tm);tm=setTimeout(save,1500);}
+var tm;function chg(m){dirty=true;msg=(m||'')+' Guardando automáticamente…';render();window.RERENDER&&window.RERENDER();clearTimeout(tm);D.v=Date.now();try{localStorage.setItem('fymdraft',JSON.stringify(D));}catch(x){}tm=setTimeout(save,500);}
 function say(m){msg=m;render();}
 function build(){var c=document.documentElement.cloneNode(true);['cats','exs','sc','gal','adm'].forEach(function(i){var e=c.querySelector('#'+i);if(e)e.innerHTML='';});['stage','exs','cap','sc'].forEach(function(i){var e=c.querySelector('#'+i);if(e)e.removeAttribute('style');});c.querySelector('#data').textContent=JSON.stringify(D).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML;}
 async function save(){say('Guardando…');try{var a=await claude.use('artifact');if(!a){say('Para guardar, abre esta página desde tu cuenta de Claude.');return;}try{sessionStorage.setItem('fymflash','Cambios guardados y publicados.');}catch(x){}await a.publish(build());}catch(e){try{sessionStorage.removeItem('fymflash');}catch(x){}var c=String(e&&e.code||'');say(c.indexOf('not_')===0?'Solo el dueño de la página en Claude puede guardar. Entra con tu cuenta de Claude.':'No se pudo guardar. Intenta de nuevo.');}}
